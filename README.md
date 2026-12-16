@@ -2,7 +2,7 @@
 
 Windmill hill villages (add-on to Tradewind: River and Canal Villages, `tradewind_canal_villages`): a plains village at the foot of a hill with Create windmills up the slope. Split out of River and Canal Villages (then canal-towns). Needs canal-towns, Lithostitched and Create. Mod id `tradewind_windmill_villages`.
 
-Structure `tradewind_canal_villages:windmill_hill` (id unchanged, old worlds load), pieces `mill` and `hill_path`. Config `config/tradewind_windmill_villages-common.toml`: `windmillHills` (default false), `windmillChance` (0.5), `windmillLayout` (mixed). Without this mod canal-towns generates no windmill hills.
+Structure `tradewind_canal_villages:windmill_hill` (id unchanged, old worlds load), pieces `mill` and `hill_path`. Config `config/tradewind_windmill_villages-common.toml`: `windmillHills` (default true), `windmillChance` (0.5), `windmillLayout` (mixed). Without this mod canal-towns generates no windmill hills.
 
 ## Building
 

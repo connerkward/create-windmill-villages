@@ -2,6 +2,10 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Jar name: `create-windmill-villages-neoforge-1.21.1-<version>.jar`.
 
+## 1.0.2 (NeoForge 1.21.1)
+- Windmill hills are on by default: installing the mod is the opt-in. Set `windmillHills = false` to turn them off.
+- Built and tested against River and Canal Villages 0.7.0.
+
 ## [1.0.1]
 
 First public release. Split out of River and Canal Villages (then Tradewind: Canal Towns) 0.4.0 into its own mod; mod id `tradewind_windmill_villages`.

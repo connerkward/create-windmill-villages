@@ -2,7 +2,7 @@
   "mod_id": "tradewind_windmill_villages",
   "display_name": "Create: Windmill Villages",
   "slug": "create-windmill-villages",
-  "summary": "A plains village climbs a hill topped with working Create windmills, with a path and bridges up the slope. Add-on to River and Canal Villages; off until you switch it on in config.",
+  "summary": "A plains village climbs a hill topped with working Create windmills, with a path and bridges up the slope. Add-on to River and Canal Villages; on by default, one config switch to turn it off.",
   "license_id": "MIT",
   "version_from": "gradle.properties",
   "jar": "build/libs/create-windmill-villages-neoforge-1.21.1-{version}.jar",

@@ -37,7 +37,7 @@ public final class WindmillVillages {
     static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
     public static final ModConfigSpec.BooleanValue WINDMILL_HILLS = B
             .comment("Generate windmill hill villages (Create windmills up a plains hill) in new chunks. false = never.")
-            .define("windmillHills", false);
+            .define("windmillHills", true);
     public static final ModConfigSpec.DoubleValue WINDMILL_CHANCE = B
             .comment("Chance that a plains village grid cell is tried as a windmill hill (0..1); the hill test runs after the roll.")
             .defineInRange("windmillChance", 0.5, 0.0, 1.0);

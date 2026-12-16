@@ -5,7 +5,7 @@ Field values for the project and version forms (the upload script reads `publish
 ## Project
 - Title: Create: Windmill Villages
 - Slug: `create-windmill-villages`
-- Summary: A plains village climbs a hill topped with working Create windmills, with a path and bridges up the slope. Add-on to River and Canal Villages; off until you switch it on in config.
+- Summary: A plains village climbs a hill topped with working Create windmills, with a path and bridges up the slope. Add-on to River and Canal Villages; on by default, one config switch to turn it off.
 - Project type: mod; categories: worldgen; environment: client optional, server required
 - License: MIT. Source: https://github.com/connerkward/create-windmill-villages
 
@@ -31,7 +31,7 @@ A hill, a village at its foot and a row of windmills turning on the crest.
 
 ## Config
 `config/tradewind_windmill_villages-common.toml`
-- `windmillHills` (default `false`): windmill hills are **off until you set this to `true`**.
+- `windmillHills` (default `true`): windmill hills generate in new chunks. Set it to `false` to turn them off.
 - `windmillChance` (0.5): how often a plains village cell is tried as a hill; the site test runs after the roll.
 - `windmillLayout` (`mixed`): `crest`, `slope` or `mixed`.
 
