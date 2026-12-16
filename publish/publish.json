@@ -47,7 +47,23 @@
     "icon": "publish/icon.png",
     "banner": "publish/banner.png"
   },
-  "gallery": [],
+  "gallery": [
+    {
+      "file": "create-windmill-villages-01-windmills-on-the-hill.png",
+      "title": "Windmills on the hill",
+      "description": "Three Create windmills crown a plains hill, their sails turning in the wind."
+    },
+    {
+      "file": "create-windmill-villages-02-three-mills-turning.png",
+      "title": "Mills with turning sails",
+      "description": "Each stone mill carries a working windmill, with barrels and hay bales at its door."
+    },
+    {
+      "file": "create-windmill-villages-03-footpath-up-to-the-crest.png",
+      "title": "A footpath up to the crest",
+      "description": "A dirt footpath climbs the hillside to the mills at the top."
+    }
+  ],
   "export": {
     "exclude": [
       "build/**",
@@ -56,5 +72,9 @@
       "logs/**"
     ],
     "jar_exclude": []
+  },
+  "curseforge": {
+    "project_id": 1878887,
+    "url": "https://www.curseforge.com/minecraft/mc-mods/create-windmill-villages"
   }
 }

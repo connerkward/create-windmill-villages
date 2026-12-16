@@ -63,7 +63,16 @@ public final class WindmillHillStructure extends Structure implements CoarseExis
         Optional<GenerationStub> stub = findValidGenerationPoint(ctx);
         if (stub.isPresent()) {
             StructureStart start = new StructureStart(this, chunk, references, stub.get().getPiecesBuilder().build());
-            if (start.isValid()) return start;
+            if (start.isValid()) {
+                // this class restates Structure.generate, so Tradewind Lib's razed-village hook (a Structure.generate inject) never sees it: call it here
+                try {
+                    StructureStart razed = io.github.connerkward.tradewindlib.RazedGen.maybe(this, start, access, gen, random, templates, seed, chunk, references, height);
+                    if (razed != null) return razed;
+                } catch (RuntimeException e) {
+                    WindmillVillages.LOG.warn("razed village overlay skipped: {}", e.toString());
+                }
+                return start;
+            }
         }
         return StructureStart.INVALID_START;
     }
@@ -497,8 +506,10 @@ public final class WindmillHillStructure extends Structure implements CoarseExis
         long t0 = System.nanoTime();
         for (StructurePiece p : villagePieces) out.addPiece(p);
         int village = villagePieces.size();
-        for (Mill m : hill.mills()) out.addPiece(new MillPiece(ctx.structureTemplateManager(), m.kind(), m.origin(), m.rot(), styleId));
-        for (Mill m : hill.extras()) out.addPiece(new MillPiece(ctx.structureTemplateManager(), m.kind(), m.origin(), m.rot(), styleId));
+        // razed village (MM-D538, Tradewind Lib's roll): the mills are ruins of themselves when the windmill flag is on, intact when it is off
+        boolean ruined = WindmillVillages.ruinedHere(ctx.seed(), ctx.chunkPos().x, ctx.chunkPos().z);
+        for (Mill m : hill.mills()) out.addPiece(new MillPiece(ctx.structureTemplateManager(), m.kind(), m.origin(), m.rot(), styleId, ruined));
+        for (Mill m : hill.extras()) out.addPiece(new MillPiece(ctx.structureTemplateManager(), m.kind(), m.origin(), m.rot(), styleId, ruined));
         // one lane from the village edge (20 up the slope) to the track junction, the track along the line, a stub to every door
         double ux = hill.ux() / 1000.0, uz = hill.uz() / 1000.0;
         int fx = hill.foot().getX(), fz = hill.foot().getZ();

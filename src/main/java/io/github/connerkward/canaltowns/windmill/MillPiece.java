@@ -25,7 +25,7 @@ import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemp
  * of the bearing (sail radius <= 10), and a block entity ticks only once its neighbour chunks are full, so the whole
  * rotor is placed by then. Terrain: the structure's beard_thin cuts the hill inside the box and banks earth under it.
  */
-public final class MillPiece extends TemplateStructurePiece {
+public final class MillPiece extends TemplateStructurePiece implements io.github.connerkward.tradewindlib.AddonPiece {
     /** id, size x/y/z, entry (door edge, floor level) in template space. kit.json 2026-12-07. */
     record Kind(String id, int sx, int sy, int sz, int ex, int ez) {}
     static final Kind TOWER = new Kind("mill_tower", 19, 26, 12, 9, 11);
@@ -57,15 +57,20 @@ public final class MillPiece extends TemplateStructurePiece {
 
     /** The shared-palette style id this mill is built in ("" = the unstyled root template, saves from before MM-D498). */
     private final String style;
+    /** Razed village (MM-D538): the mill stands as a ruin of itself (charred, collapsed, no bearing, no sails), built through Tradewind Lib's ruin processor. */
+    private final boolean ruined;
 
-    MillPiece(StructureTemplateManager mgr, Kind k, BlockPos origin, Rotation rot, String style) {
-        super(WindmillVillages.MILL.get(), 0, mgr, id(k, style, mgr), id(k, style, mgr).toString(), settings(rot), origin);
+    MillPiece(StructureTemplateManager mgr, Kind k, BlockPos origin, Rotation rot, String style, boolean ruined) {
+        super(WindmillVillages.MILL.get(), 0, mgr, id(k, style, mgr), id(k, style, mgr).toString(), settings(rot, ruined, origin), origin);
         this.style = style;
+        this.ruined = ruined;
     }
 
     public MillPiece(StructurePieceSerializationContext ctx, CompoundTag tag) {
-        super(WindmillVillages.MILL.get(), tag, ctx.structureTemplateManager(), id -> settings(Rotation.valueOf(tag.getString("Rot"))));
+        super(WindmillVillages.MILL.get(), tag, ctx.structureTemplateManager(), id -> settings(Rotation.valueOf(tag.getString("Rot")), tag.getBoolean("Ruined"),
+                new BlockPos(tag.getInt("TPX"), tag.getInt("TPY"), tag.getInt("TPZ"))));
         this.style = tag.getString("Style");
+        this.ruined = tag.getBoolean("Ruined");
     }
 
     /** windmill/&lt;style&gt;/&lt;kind&gt; when that template ships (tools/windmill-hill/kit/build_kit.py --all-styles), else the plains root one. */
@@ -77,15 +82,22 @@ public final class MillPiece extends TemplateStructurePiece {
         return CanalTowns.id("windmill/" + k.id());
     }
 
-    private static StructurePlaceSettings settings(Rotation rot) {
-        return new StructurePlaceSettings().setRotation(rot).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+    private static StructurePlaceSettings settings(Rotation rot) { return settings(rot, false, BlockPos.ZERO); }
+
+    private static StructurePlaceSettings settings(Rotation rot, boolean ruined, BlockPos origin) {
+        StructurePlaceSettings st = new StructurePlaceSettings().setRotation(rot).addProcessor(BlockIgnoreProcessor.STRUCTURE_BLOCK);
+        if (ruined) st.addProcessor(RuinProcessor.of(origin.asLong() % 3 == 0, origin.asLong()));
+        return st;
     }
+
+    boolean ruined() { return ruined; }
 
     @Override
     protected void addAdditionalSaveData(StructurePieceSerializationContext ctx, CompoundTag tag) {
         super.addAdditionalSaveData(ctx, tag);
         tag.putString("Rot", this.placeSettings.getRotation().name());
         tag.putString("Style", style);
+        tag.putBoolean("Ruined", ruined);
     }
 
     @Override

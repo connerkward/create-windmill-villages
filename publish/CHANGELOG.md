@@ -2,6 +2,9 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Jar name: `create-windmill-villages-neoforge-1.21.1-<version>.jar`.
 
+## 1.0.4 (NeoForge 1.21.1)
+- New flag `razedWindmills` (default true): in a razed windmill hill village the mills are built as ruins (charred and collapsed, no bearing or sails, nothing assembles) through Tradewind Lib's ruin processor. With it off the mills stay intact even in a razed village. Needs Tradewind Lib 0.5.0 and River and Canal Villages 0.7.2.
+
 ## 1.0.2 (NeoForge 1.21.1)
 - Windmill hills are on by default: installing the mod is the opt-in. Set `windmillHills = false` to turn them off.
 - Built and tested against River and Canal Villages 0.7.0.

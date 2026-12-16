@@ -22,6 +22,7 @@ A hill, a village at its foot and a row of windmills turning on the crest.
 - **Three layouts.** One line of mills along the ridge, mills stepping up the slope, or a mix, chosen per hill.
 - **Fits the village.** Mills, granary and miller's cottage come in a style for each kind of village, from plains and desert to snowy, jungle, swamp and mesa.
 - **A path up.** A footpath and small bridges lead from the village to the top.
+- **Burned-out mill hills.** In a razed village the windmills stand as charred, collapsed ruins with no sails and nothing turning. One switch in the config keeps them whole.
 
 ## Getting started
 It just happens as you explore. Look for hills with mills on top near plains and savanna villages. They only appear in newly generated chunks. How often they appear, and which layout, is set in the config, and you can turn them off there.

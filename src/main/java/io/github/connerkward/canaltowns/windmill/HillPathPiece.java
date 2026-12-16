@@ -38,7 +38,7 @@ import java.util.Set;
  * placed (DECISIONS 2026-12-09): plank deck, stair ramps, fence rails, log posts, or a dry detour. No terrain adjustment.
  * Pieces saved before bridges (only {@code cells}) keep the old straight-cell behaviour.
  */
-public final class HillPathPiece extends StructurePiece implements PieceBeardifierModifier {
+public final class HillPathPiece extends StructurePiece implements PieceBeardifierModifier, io.github.connerkward.tradewindlib.AddonPiece {
     private final long[] cells;   // legacy: packed BlockPos (x, 0, z) of every path cell
     private final long[] segs;    // lane / track / stub lines: packed (x, 0, z) from, to, from, to ...
     private final int[] mills;    // the mill boxes the path avoids: minX, minY, minZ, maxX, maxZ per mill
