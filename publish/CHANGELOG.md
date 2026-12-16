@@ -1,0 +1,16 @@
+# Changelog
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Jar name: `create-windmill-villages-neoforge-1.21.1-<version>.jar`.
+
+## [1.0.1]
+
+First public release. Split out of River and Canal Villages (then Tradewind: Canal Towns) 0.4.0 into its own mod; mod id `tradewind_windmill_villages`.
+
+### Added
+- Windmill hill villages: a plains or savanna village on a hill with Create windmills along the crest or up the slope, a footpath and gully bridges, in the style of the local village.
+- Structure `tradewind_canal_villages:windmill_hill` and pieces `mill`, `hill_path` keep their ids so worlds saved before the split load.
+- Config `config/tradewind_windmill_villages-common.toml`: `windmillHills` (false), `windmillChance` (0.5), `windmillLayout` (mixed).
+
+### Notes
+- Requires Create, Lithostitched, Tradewind Lib and River and Canal Villages.
+- The build no longer tracks build output in the source repository.

@@ -1,0 +1,59 @@
+{
+  "mod_id": "tradewind_windmill_villages",
+  "display_name": "Create: Windmill Villages",
+  "slug": "create-windmill-villages",
+  "summary": "A plains village climbs a hill topped with working Create windmills, with a path and bridges up the slope. Add-on to River and Canal Villages; off until you switch it on in config.",
+  "license_id": "MIT",
+  "version_from": "gradle.properties",
+  "jar": "build/libs/create-windmill-villages-neoforge-1.21.1-{version}.jar",
+  "client_side": "optional",
+  "server_side": "required",
+  "modrinth_categories": [
+    "worldgen"
+  ],
+  "curseforge_categories": [
+    "Map and Information"
+  ],
+  "dependencies": [
+    {
+      "name": "Create",
+      "modrinth": "create",
+      "type": "required"
+    },
+    {
+      "name": "Lithostitched",
+      "modrinth": "lithostitched",
+      "type": "required"
+    },
+    {
+      "name": "Tradewind Lib",
+      "modrinth": "tradewind-lib",
+      "type": "required"
+    },
+    {
+      "name": "River and Canal Villages",
+      "modrinth": "river-and-canal-villages",
+      "type": "required"
+    }
+  ],
+  "links": {
+    "source": "https://github.com/connerkward/create-windmill-villages",
+    "issues": "https://github.com/connerkward/create-windmill-villages/issues"
+  },
+  "listing": {
+    "modrinth": "publish/MODRINTH.md",
+    "changelog": "publish/CHANGELOG.md",
+    "icon": "publish/icon.png",
+    "banner": "publish/banner.png"
+  },
+  "gallery": [],
+  "export": {
+    "exclude": [
+      "build/**",
+      "run/**",
+      ".gradle/**",
+      "logs/**"
+    ],
+    "jar_exclude": []
+  }
+}

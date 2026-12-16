@@ -1,0 +1,7 @@
+{
+  "type": "tradewind_canal_villages:windmill_hill",
+  "biomes": "#tradewind_canal_villages:has_structure/windmill_hill",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "beard_thin"
+}

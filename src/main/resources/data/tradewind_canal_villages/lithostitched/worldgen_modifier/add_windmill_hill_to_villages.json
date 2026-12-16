@@ -1,0 +1,10 @@
+{
+  "type": "lithostitched:add_structure_set_entries",
+  "structure_sets": "minecraft:villages",
+  "entries": [
+    {
+      "structure": "tradewind_canal_villages:windmill_hill",
+      "weight": 1000
+    }
+  ]
+}
