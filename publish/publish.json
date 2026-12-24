@@ -13,28 +13,33 @@
     "worldgen"
   ],
   "curseforge_categories": [
-    "Map and Information"
+    "Structures",
+    "Create"
   ],
   "dependencies": [
     {
       "name": "Create",
       "modrinth": "create",
-      "type": "required"
+      "type": "required",
+      "curseforge": "create"
     },
     {
       "name": "Lithostitched",
       "modrinth": "lithostitched",
-      "type": "required"
+      "type": "required",
+      "curseforge": "lithostitched"
     },
     {
       "name": "Tradewind Lib",
       "modrinth": "tradewind-lib",
-      "type": "required"
+      "type": "required",
+      "curseforge": "tradewind-lib"
     },
     {
       "name": "River and Canal Villages",
       "modrinth": "river-and-canal-villages",
-      "type": "required"
+      "type": "required",
+      "curseforge": "tradewind-river-and-canal-villages"
     }
   ],
   "links": {
@@ -48,6 +53,11 @@
     "banner": "publish/banner.png"
   },
   "gallery": [
+    {
+      "file": "create-windmill-villages-00-motion.webp",
+      "title": "The mills turning",
+      "description": "Three windmills turning on the hill."
+    },
     {
       "file": "create-windmill-villages-01-windmills-on-the-hill.png",
       "title": "Windmills on the hill",

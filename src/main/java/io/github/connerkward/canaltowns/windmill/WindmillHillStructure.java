@@ -91,7 +91,7 @@ public final class WindmillHillStructure extends Structure implements CoarseExis
         if (!windmillBiome(biome)) return false;
         WorldgenRandom styleRandom = new WorldgenRandom(new LegacyRandomSource(0L));
         styleRandom.setLargeFeatureWithSalt(ctx.seed(), ctx.chunkPos().x, ctx.chunkPos().z, 0x57e1f);
-        return Style.pick(ctx.registryAccess(), biome, styleRandom) != null;
+        return Style.pick(ctx.registryAccess(), io.github.connerkward.tradewindlib.VillageBiome.effective(ctx, fx, fz, biome), styleRandom) != null;
     }
 
     @Override
@@ -110,7 +110,7 @@ public final class WindmillHillStructure extends Structure implements CoarseExis
         if (!windmillBiome(biome)) return Optional.empty();
         WorldgenRandom styleRandom = new WorldgenRandom(new LegacyRandomSource(0L));
         styleRandom.setLargeFeatureWithSalt(ctx.seed(), ctx.chunkPos().x, ctx.chunkPos().z, 0x57e1f);
-        Style style = Style.pick(ctx.registryAccess(), biome, styleRandom);
+        Style style = Style.pick(ctx.registryAccess(), io.github.connerkward.tradewindlib.VillageBiome.effective(ctx, fx, fz, biome), styleRandom);
         if (style == null) return Optional.empty();   // any village style: the mills take its palette (MM-D498; was plains only)
         String styleId = Palettes.styleId(style.village().toString(), style.palette());
         var startPool = ctx.registryAccess().registryOrThrow(Registries.TEMPLATE_POOL).getHolder(style.start()).orElse(null);
@@ -187,7 +187,7 @@ public final class WindmillHillStructure extends Structure implements CoarseExis
         if (!windmillBiome(biome)) return Optional.empty();   // the village itself must stand in windmill country
         WorldgenRandom styleRandom = new WorldgenRandom(new LegacyRandomSource(0L));
         styleRandom.setLargeFeatureWithSalt(ctx.seed(), ctx.chunkPos().x, ctx.chunkPos().z, 0x57e1f);
-        Style style = Style.pick(ctx.registryAccess(), biome, styleRandom);
+        Style style = Style.pick(ctx.registryAccess(), io.github.connerkward.tradewindlib.VillageBiome.effective(ctx, fx, fz, biome), styleRandom);
         if (style == null) return Optional.empty();
         String beside = CanalTowns.MILLS_BESIDE_ID.get();
         String styleId = Palettes.styleId(beside != null ? beside : style.village().toString(), style.palette());
